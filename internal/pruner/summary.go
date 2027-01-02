@@ -11,11 +11,11 @@ type Resources struct {
 	Manifests    int
 }
 
-func (deletions Resources) LogValue() slog.Value {
+func (resources Resources) LogValue() slog.Value {
 	return slog.GroupValue(
-		slog.Int("repositories", deletions.Repositories),
-		slog.Int("images", deletions.Images),
-		slog.Int("manifests", deletions.Manifests),
+		slog.Int("repositories", resources.Repositories),
+		slog.Int("images", resources.Images),
+		slog.Int("manifests", resources.Manifests),
 	)
 }
 

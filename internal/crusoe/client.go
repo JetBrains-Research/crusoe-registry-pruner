@@ -39,11 +39,11 @@ func (apiError *APIError) Error() string {
 }
 
 type Client interface {
-	GetRepositories(ctx context.Context) ([]swagger.Repository, error)
-	GetImages(ctx context.Context, repository swagger.Repository) ([]swagger.CcrImage, error)
-	GetManifests(ctx context.Context, repository swagger.Repository, image swagger.CcrImage) ([]swagger.Manifest, error)
-	DeleteImage(ctx context.Context, repository swagger.Repository, image swagger.CcrImage) error
-	DeleteManifest(ctx context.Context, repository swagger.Repository, image swagger.CcrImage, manifest swagger.Manifest) error
+	GetRepositories(context.Context) ([]swagger.Repository, error)
+	GetImages(context.Context, swagger.Repository) ([]swagger.CcrImage, error)
+	GetManifests(context.Context, swagger.Repository, swagger.CcrImage) ([]swagger.Manifest, error)
+	DeleteImage(context.Context, swagger.Repository, swagger.CcrImage) error
+	DeleteManifest(context.Context, swagger.Repository, swagger.CcrImage, swagger.Manifest) error
 }
 
 type client struct {

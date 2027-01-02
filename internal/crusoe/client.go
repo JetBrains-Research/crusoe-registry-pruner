@@ -132,14 +132,7 @@ func (client *client) GetImages(
 	ctx context.Context,
 	repository swagger.Repository,
 ) ([]swagger.CcrImage, error) {
-	group := slog.Group(
-		"repository",
-		slog.String("id", repository.Id),
-		slog.String("name", repository.Name),
-		slog.String("location", repository.Location),
-	)
-
-	client.logger.Info("getting images", group)
+	client.logger.Info("getting images", repositoryAttr(&repository))
 	images, err := collectPages(func(page int32) ([]swagger.CcrImage, error) {
 		return client.getImages(ctx, repository, page)
 	})
@@ -149,7 +142,7 @@ func (client *client) GetImages(
 	}
 
 	if len(images) == 0 {
-		client.logger.Info("no images found", group)
+		client.logger.Info("no images found", repositoryAttr(&repository))
 	}
 
 	return images, nil
@@ -184,18 +177,12 @@ func (client *client) GetManifests(
 	repository swagger.Repository,
 	image swagger.CcrImage,
 ) ([]swagger.Manifest, error) {
-	group := slog.Group(
-		"repository",
-		slog.String("id", repository.Id),
-		slog.String("name", repository.Name),
-		slog.String("location", repository.Location),
-		slog.Group(
-			"image",
-			slog.String("name", image.Name),
-		),
+	client.logger.Info(
+		"getting manifests",
+		imageAttr(&image),
+		repositoryAttr(&repository),
 	)
 
-	client.logger.Info("getting manifests", group)
 	manifests, err := collectPages(func(page int32) ([]swagger.Manifest, error) {
 		return client.getManifests(ctx, repository, image, page)
 	})
@@ -207,7 +194,11 @@ func (client *client) GetManifests(
 	}
 
 	if len(manifests) == 0 {
-		client.logger.Info("no manifests found", group)
+		client.logger.Info(
+			"no manifests found",
+			imageAttr(&image),
+			repositoryAttr(&repository),
+		)
 	}
 
 	return manifests, nil
@@ -242,19 +233,12 @@ func (client *client) DeleteImage(
 	repository swagger.Repository,
 	image swagger.CcrImage,
 ) error {
-	group := slog.Group(
-		"repository",
-		slog.String("id", repository.Id),
-		slog.String("name", repository.Name),
-		slog.String("location", repository.Location),
-		slog.Group(
-			"image",
-			slog.String("name", image.Name),
-		),
-	)
-
 	if client.dryRun {
-		client.logger.Info("would delete image", group)
+		client.logger.Info(
+			"would delete image",
+			imageAttr(&image),
+			repositoryAttr(&repository),
+		)
 		return nil
 	}
 
@@ -272,7 +256,11 @@ func (client *client) DeleteImage(
 			"deleting image %s/%s: %w", repository.Name, image.Name, wrapError(response, err),
 		)
 	}
-	client.logger.Info("image deleted", group)
+	client.logger.Info(
+		"image deleted",
+		imageAttr(&image),
+		repositoryAttr(&repository),
+	)
 	return nil
 }
 
@@ -282,24 +270,13 @@ func (client *client) DeleteManifest(
 	image swagger.CcrImage,
 	manifest swagger.Manifest,
 ) error {
-	group := slog.Group(
-		"repository",
-		slog.String("id", repository.Id),
-		slog.String("name", repository.Name),
-		slog.String("location", repository.Location),
-		slog.Group(
-			"image",
-			slog.String("name", image.Name),
-			slog.Group(
-				"manifest",
-				slog.String("digest", manifest.Digest),
-				slog.String("bytes", manifest.SizeBytes),
-			),
-		),
-	)
-
 	if client.dryRun {
-		client.logger.Info("would delete manifest", group)
+		client.logger.Info(
+			"would delete manifest",
+			manifestAttr(&manifest),
+			imageAttr(&image),
+			repositoryAttr(&repository),
+		)
 		return nil
 	}
 
@@ -319,7 +296,12 @@ func (client *client) DeleteManifest(
 			repository.Name, image.Name, manifest.Digest, wrapError(response, err),
 		)
 	}
-	client.logger.Info("manifest deleted", group)
+	client.logger.Info(
+		"manifest deleted",
+		manifestAttr(&manifest),
+		imageAttr(&image),
+		repositoryAttr(&repository),
+	)
 	return nil
 }
 

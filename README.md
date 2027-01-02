@@ -99,9 +99,30 @@ Structured log output, JSON by default. The last line has the run summary:
 }
 ```
 
-Deletion lines include nested `repository`, `image` and `manifest` groups
-with the repository id, name and location, the image name,
-and the manifest digest and size.
+Deletion lines carry `manifest`, `image` and `repository` as separate top-level groups:
+
+```json
+{
+  "time": "2026-08-10T09:05:12.113402Z",
+  "level": "INFO",
+  "msg": "manifest deleted",
+  "manifest": {
+    "digest": "sha256:...",
+    "size_bytes": "73400320"
+  },
+  "image": {
+    "name": "library/nginx"
+  },
+  "repository": {
+    "id": "...",
+    "name": "docker-hub-cache",
+    "location": "us-east1-a"
+  }
+}
+```
+
+Query them as `manifest.digest`, `image.name` or `repository.name`.
+Image deletions have no `manifest` group.
 
 ## Configuration
 

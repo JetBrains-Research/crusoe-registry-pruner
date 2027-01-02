@@ -27,10 +27,10 @@ Each run will:
 1. List every repository in `CRUSOE_PROJECT_ID`.
 2. For each repository, list every image.
 3. For each image, list every manifest.
-4. Apply the retention policy to each manifest. If it matches, delete the manifest
-   by digest, which also removes every tag pointing at it.
-5. If `DELETE_IMAGES` is set and every manifest of an image was deleted, delete
-   the now-empty image record.
+4. Apply the retention policy to each manifest. If it matches, delete the manifest by digest,
+   which also removes every tag pointing at it.
+5. If `DELETE_IMAGES` is set and an image has no manifests left, delete the image record.
+   This includes images that were already empty before the run.
 6. Log a summary and exit 0, or exit 1 if anything failed.
 
 ### The retention policy
@@ -141,7 +141,7 @@ Durations use Go syntax (`720h`, `45m`, `1h30m`) and must be non-negative.
 | `CRUSOE_PRUNER_AGE_FROM`           | `pushed` \| `pulled` \| `activity`     | `pushed` | The timestamp age is measured from. `activity` uses the later of `pushed_at` and `pulled_at`.             |
 | `CRUSOE_PRUNER_TAG_STATE`          | `any` \| `tagged` \| `untagged`        | `any`    | Restrict pruning to tagged or untagged manifests.                                                         |
 | `CRUSOE_PRUNER_KEEP_TAG_PREFIXES`  | `[]string`                             | `[]`     | Manifests with any tag starting with one of these prefixes are never pruned. Prefix match, not regex.     |
-| `CRUSOE_PRUNER_DELETE_IMAGES`      | `bool`                                 | `false`  | Also delete the image record once all of its manifests have been pruned.                                  |
+| `CRUSOE_PRUNER_DELETE_IMAGES`      | `bool`                                 | `false`  | Also delete image records with no manifests left, including ones that were already empty.                 |
 | `CRUSOE_PRUNER_DRY_RUN`            | `bool`                                 | `false`  | Log what would be deleted without actually deleting.                                                      |
 | `CRUSOE_PRUNER_PRUNE_NEVER_PULLED` | `bool`                                 | `false`  | Manifests that have never been pulled get pruned. Only applies when age is measured from `pulled`.        |
 | `CRUSOE_PRUNER_LOG_FORMAT`         | `json` \| `text`                       | `json`   | Log handler.                                                                                              |

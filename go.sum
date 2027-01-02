@@ -4,8 +4,8 @@ github.com/antihax/optional v1.0.0 h1:xK2lYat7ZLaVVcIuj82J8kIro4V6kDe0AUDFboUCwc
 github.com/antihax/optional v1.0.0/go.mod h1:uupD/76wgC+ih3iEmQUL+0Ugr19nfwCT1kdvxnR2qWY=
 github.com/caarlos0/env/v11 v11.4.2 h1:fosEVW/SjFBBzATf+buI6vsAfOzXxPrchST/RNzmBWQ=
 github.com/caarlos0/env/v11 v11.4.2/go.mod h1:sH0CUPGS25jkIKlk2q4qs0c+C7y++K7W3crU70JVB/k=
-github.com/crusoecloud/client-go v1.0.27 h1:3WN0bD0ryNhOrvviacNHLwagIB330VGfvl2rSyy7YTY=
-github.com/crusoecloud/client-go v1.0.27/go.mod h1:D8vAM3nE2W/5osW05BNYbhDUfQQczRwkmPPRMoyME2w=
+github.com/crusoecloud/client-go v1.0.30 h1:rd92YUIe1IePVAW4Ku4aJ2NYJpfr5vHP219OGHcqeXs=
+github.com/crusoecloud/client-go v1.0.30/go.mod h1:D8vAM3nE2W/5osW05BNYbhDUfQQczRwkmPPRMoyME2w=
 github.com/fatih/color v1.16.0 h1:zmkK9Ngbjj+K0yRhTVONQh1p/HknKYSlNT+vZCzyokM=
 github.com/fatih/color v1.16.0/go.mod h1:fL2Sau1YI5c0pdGEVCbKQbLXB6edEj1ZgiY4NijnWvE=
 github.com/hashicorp/go-cleanhttp v0.5.2 h1:035FKYIWjmULyFRBKPs8TBQoi0x6d9G4xc9neXJWAZQ=
